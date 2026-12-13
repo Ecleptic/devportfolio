@@ -5,7 +5,36 @@
 (function () {
   var EDS = ['margins', 'glossary', 'patch-notes'];
   var NAMES = { 'margins': 'Margins', 'glossary': 'Glossary', 'patch-notes': 'Patch Notes' };
+  // Font stylesheets for each edition. They load beside the theme file, not
+  // through @import inside it, so a slow font host can't hold up the theme.
+  var FONTS = {
+    'margins': 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap',
+    'glossary': 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap',
+    'patch-notes': 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap'
+  };
   var root = document.documentElement;
+
+  // No unstyled flash: the page's inline style hides the body while
+  // html has the cg-wait class. It comes off once the edition's stylesheet
+  // and fonts are in, or after 2.5 seconds at the most, so a slow or failed
+  // file never leaves the page blank. Without JavaScript the class is never
+  // set, and the noscript stylesheet shows the Margins edition.
+  root.className += ' cg-wait';
+  var waiting = 2, shown = false;
+  function reveal() {
+    if (shown) return;
+    shown = true;
+    root.className = root.className.replace(/(^| )cg-wait\b/g, '');
+  }
+  setTimeout(reveal, 2500);
+  window.__cgLoaded = function () {
+    if (--waiting > 0 || shown) return;
+    // Give the font files themselves a moment, so text doesn't visibly swap.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(reveal);
+      setTimeout(reveal, 700);
+    } else reveal();
+  };
   // Theme files sit beside this script, so pages at any depth find them.
   var me = document.currentScript && document.currentScript.getAttribute('src');
   var base = me ? me.replace(/edition\.js(\?.*)?$/, '') : '';
@@ -30,12 +59,35 @@
   set('sessionStorage', 'cg-edition', pick);
   set('localStorage', 'cg-edition', pick);
   root.setAttribute('data-edition', pick);
-  document.write('<link id="edition" rel="stylesheet" href="' + base + 'themes/' + pick + '.css">');
+  document.write(
+    '<link id="edition-fonts" rel="stylesheet" href="' + FONTS[pick] + '" onload="__cgLoaded()" onerror="__cgLoaded()">' +
+    '<link id="edition" rel="stylesheet" href="' + base + 'themes/' + pick + '.css" onload="__cgLoaded()" onerror="__cgLoaded()">'
+  );
+
+  // Switching editions loads the new files first and drops the old ones only
+  // once they're in, so the page never sits unstyled between two editions.
+  function swap(id, href) {
+    var old = document.getElementById(id);
+    if (!old || old.getAttribute('href') === href) return;
+    var next = document.createElement('link');
+    next.rel = 'stylesheet';
+    next.href = href;
+    var done = false;
+    function drop() {
+      if (done) return;
+      done = true;
+      if (old.parentNode) old.parentNode.removeChild(old);
+      next.id = id;
+    }
+    next.onload = drop;
+    next.onerror = drop;
+    old.parentNode.insertBefore(next, old.nextSibling);
+  }
 
   function show(ed) {
-    var link = document.getElementById('edition');
+    swap('edition-fonts', FONTS[ed]);
+    swap('edition', base + 'themes/' + ed + '.css');
     root.setAttribute('data-edition', ed);
-    if (link) link.href = base + 'themes/' + ed + '.css';
     set('sessionStorage', 'cg-edition', ed);
     set('localStorage', 'cg-edition', ed);
     var label = document.getElementById('edname');

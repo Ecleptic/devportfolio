@@ -160,11 +160,12 @@ ${meta.keywords?.length ? `<meta name="keywords" content="${esc(meta.keywords.jo
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="${esc(meta.siteName || basics.name)}">
 <meta property="og:locale" content="${esc(meta.locale || 'en_US')}">
+<style>html.cg-wait body{visibility:hidden}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="${base}edition.js"></script>
-<noscript><link rel="stylesheet" href="${base}themes/margins.css"></noscript>
 <link rel="stylesheet" href="${base}base.css">
+<script src="${base}edition.js"></script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap"><link rel="stylesheet" href="${base}themes/margins.css"></noscript>
 </head>`;
 }
 
