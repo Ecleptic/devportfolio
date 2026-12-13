@@ -15,6 +15,6 @@
   ignore = '[ "$CONTEXT" != "production" ] || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../pdf ../resume.json ../netlify'
 
 [[headers]]
-  for = "/themes/*"
+  for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
