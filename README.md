@@ -159,7 +159,7 @@ Add Sanity Studio to your phone:
 **Automatic:** Push to GitHub → Netlify builds and deploys  
 **Manual:** `cd site && npm run build` → Upload `site/out/`
 
-Netlify's base directory is `site` and its publish directory is `out` (see `site/netlify.toml`).
+Netlify's base directory is `site` and its publish directory is `site/out`, written from the repo root because this Netlify project resolves publish paths that way (see `site/netlify.toml`).
 
 ## 📄 License
 

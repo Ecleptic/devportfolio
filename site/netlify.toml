@@ -1,8 +1,11 @@
 # camerongreens.com: plain HTML built from ../resume.json. No framework.
-# Netlify's base directory for this site must be "site" (it was "nextjs").
+# Netlify's base directory for this site is "site" (it was "nextjs").
 [build]
   command = "cd ../pdf && npm install && cd ../site && npm run build"
-  publish = "out"
+  # This Netlify project resolves publish (and functions) from the repo root,
+  # not the base directory (its deploy log shows baseRelDir: false), so the
+  # folder is written as site/out.
+  publish = "site/out"
   # Build only when the site can have changed. This runs from site/ (the base
   # directory), so ".." paths reach the rest of the repo. Exit 0 cancels the
   # build before dependencies install, so it uses no build minutes.
