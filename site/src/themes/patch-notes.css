@@ -1,0 +1,143 @@
+/* Patch Notes: release notes for a person, in slate and sage. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+.m,.g,.mg{display:none!important}
+
+:root{--bg:#f2f4f6;--ink:#1f2433;--slate:#3b4a60;--deep:#262f40;--sage:#8fbcb0;--pale:#dfe8ec;--soft:#4b5266;--rim:#cdd2da}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Hanken Grotesk',sans-serif}
+a{color:var(--slate)}a:hover{color:var(--deep)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 48px 48px}
+.cap{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.sh,h1,.pname,.email,.tix,.badge b{font-family:'Bricolage Grotesque',sans-serif}
+
+/* header, then a double rule like a printed changelog */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-bottom:14px;border-bottom:3px solid var(--slate);box-shadow:0 4px 0 var(--bg),0 5px 0 var(--slate)}
+.brand{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:12px 0}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:15px;font-weight:700}
+.nav a{padding:12px 0;text-decoration:none}
+.nav .navres{padding:10px 16px;border:1.5px solid var(--slate);border-radius:999px}
+
+/* hero: name, the ticket, the version badge */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-areas:"title badge" "resume badge" "intro issues";column-gap:28px;padding:48px 0 64px}
+.title{grid-area:title}
+h1{margin:0;font-weight:800;font-size:112px;line-height:.92;letter-spacing:-.03em;color:var(--slate)}
+h1 .last{background:linear-gradient(transparent 70%,var(--sage) 70%,var(--sage) 86%,transparent 86%)}
+.badge{grid-area:badge;align-self:center;position:relative;width:190px;height:190px;border-radius:50%;background:var(--pale)}
+.badge div{position:absolute;inset:14px;border-radius:50%;border:1.5px dashed var(--slate);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg)}
+.badge .cap{font-size:11px}.badge .cap:last-child{font-size:10px;letter-spacing:.1em}
+.badge b{font-weight:800;font-size:42px;color:var(--slate);line-height:1}
+
+.resume-wrap{grid-area:resume;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:34px 0 52px}
+.resume{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:20px 36px;border:2px dashed var(--slate);border-radius:8px;background:var(--pale);color:var(--slate);text-decoration:none;transform:rotate(-3deg);transition:transform .15s,background .15s}
+.resume:hover{transform:rotate(-1deg) translateY(-2px);background:#d2dfe4;color:var(--slate)}
+.tix{font-size:30px;font-weight:800}
+.tixnote{margin:0;max-width:280px;color:var(--slate)}
+
+.intro{grid-area:intro;border:2px solid var(--slate);border-radius:6px;padding:22px 26px;background:#fff}
+.intro .cap{margin:0 0 8px}
+.lede{margin:0;font-size:21px;line-height:1.45}
+.hl{background:none}
+.issues{grid-area:issues;grid-column:2/3;padding:22px 4px}
+.hero{grid-template-columns:minmax(0,1fr) minmax(260px,330px);grid-template-areas:"title badge" "resume resume" "intro issues"}
+.badge{justify-self:end}
+.issues .cap{margin:0 0 8px}
+.issues ul{margin:0;padding-left:18px;font-size:16px;line-height:1.7}
+.todo{color:var(--slate);font-style:italic}
+
+/* sections */
+.sh{margin:0 0 18px;font-weight:800;font-size:40px;line-height:1.1;color:var(--slate)}
+.work{padding-bottom:72px}
+.jobs{border-top:3px solid var(--slate)}
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);border-bottom:1px solid var(--slate)}
+.when{padding:18px 0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.job>div{padding:14px 0;font-size:19px;line-height:1.45}
+.co,.what{display:inline;margin:0}
+.co::after{content:". "}
+.what{color:var(--ink)}
+
+.made{padding-bottom:72px}
+.mhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px}
+.mhead .sh{margin:0}
+.proj{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:28px;align-items:start;padding:28px 0;border-top:1.5px dashed var(--slate);text-decoration:none;color:var(--ink)}
+.proj:last-child{border-bottom:1.5px dashed var(--slate)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:5px 10px;border:1.5px solid var(--slate);border-radius:999px;color:var(--slate)}
+.tag.new{background:var(--sage);border-color:var(--sage);color:#1b1b1b}
+.pname{margin:0 0 8px;font-weight:800;font-size:34px;line-height:1.05;color:var(--slate);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:4px;text-underline-offset:6px;transition:text-decoration-color .15s}
+.proj:hover .pname{text-decoration-color:var(--sage)}
+.desc{margin:0 0 8px;font-size:19px;line-height:1.5}
+.ety{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--soft)}
+.ety .more{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.fig{margin:0;width:150px;height:110px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--rim);border-radius:12px;background:#fff;transition:border-color .15s}
+.proj:hover .fig{border-color:var(--sage)}
+.icon{display:block;width:76px;height:76px;border-radius:17px}
+.rack{width:80px;height:80px;color:var(--slate)}
+.rack .leds{fill:var(--sage)}
+
+.hi{padding-bottom:48px}
+.hi .sh{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+.email{font-weight:700;font-size:40px;line-height:1.15;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--sage);overflow-wrap:anywhere}
+.links{margin:12px 0 0;font-size:16px;font-weight:700;display:flex;flex-wrap:wrap;gap:0 22px}
+.links a{padding:12px 0}
+
+.foot{border-top:3px solid var(--slate);box-shadow:inset 0 4px 0 var(--bg),inset 0 5px 0 var(--slate);padding-top:18px;font-size:14px;color:var(--slate)}
+.fine{margin:0 0 18px}
+.editions{font-size:14px}
+.elabel{flex-basis:100%;font-weight:700}
+.editions button{border:1.5px solid var(--slate);border-radius:999px;background:transparent;color:var(--slate);font-weight:700}
+.editions button[aria-pressed=true]{background:var(--slate);color:#fff}
+
+@media (max-width:800px){
+  .wrap{padding:16px 18px 32px}
+  .hero{grid-template-columns:minmax(0,1fr) 96px;grid-template-areas:"title badge" "resume resume" "intro intro" "issues issues";column-gap:12px;padding:28px 0 48px}
+  h1{font-size:60px}
+  .badge{width:96px;height:96px}.badge div{inset:7px}.badge .cap{font-size:8px!important;letter-spacing:.08em}.badge b{font-size:24px}
+  .resume-wrap{margin:28px 0 30px}
+  .tix{font-size:24px}
+  .intro{padding:16px 18px}.lede{font-size:18px}
+  .issues{grid-column:1/-1;padding:22px 0 0}
+  .sh{font-size:30px}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .when{padding:12px 0 0}.job>div{padding:4px 0 12px;font-size:17px}
+  .proj{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fig{display:none}
+  .email{font-size:22px}
+}
+
+/* ---------- project pages ---------- */
+.crumbs{margin-top:18px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.chero{padding:14px 0 34px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.case h1{margin:0 0 24px;font-size:96px}
+.case .lede{margin:0 0 26px;max-width:720px;font-size:21px;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--slate);border-radius:999px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--slate);color:#fff}
+.shots{padding-bottom:60px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-right:14px}
+.case .shot{margin:0}
+.case .shot:nth-child(2){margin-top:36px}
+.case .shot img{display:block;width:100%;border:1.5px solid var(--rim);border-radius:14px;background:#fff}
+.case .shot figcaption{margin-top:12px;font-size:13px;font-weight:500;color:var(--soft)}
+.shots.one .strip{grid-template-columns:160px}
+.shots.one .shot img{border-radius:34px}
+.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:1.5px dashed var(--slate)}
+.sl{margin:0;padding-top:4px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.feats{margin:0;padding-left:22px;max-width:700px;font-size:19px;line-height:1.6;list-style:disc}
+.prose{margin:0;max-width:700px;font-size:19px;line-height:1.6}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.stack li{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1.5px solid var(--slate);border-radius:999px;color:var(--slate)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;padding:30px 0;border-top:1.5px dashed var(--slate);text-decoration:none}
+.nlabel{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.nname{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:42px;color:var(--slate)}
+.next:hover .nname{text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:4px;text-underline-offset:6px}
+@media (max-width:800px){
+  .case h1{font-size:54px}
+  .case .lede{font-size:18px}
+  .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-right:0}
+  .case .shot:nth-child(2){margin-top:20px}
+  .case .shot:nth-child(3){display:none}
+  .shots.one .strip{grid-template-columns:130px}
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .nname{font-size:28px}
+}

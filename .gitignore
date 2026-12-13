@@ -25,3 +25,6 @@ yarn-error.log*
 
 # Optional: Keep one PDF for GitHub Pages
 !html/assets/Resume.pdf
+
+# Built site
+site/out/

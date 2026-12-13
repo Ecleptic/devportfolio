@@ -9,10 +9,12 @@ Personal portfolio website with CMS-powered resume editing.
 
 ### Local Development
 ```bash
-# Start Next.js site
-cd nextjs
-npm install
-npm run dev                    # http://localhost:3000
+# Build the site (plain HTML, no framework)
+cd pdf && npm install && cd ..
+cd site
+npm run build                  # writes site/out/, including Resume.pdf
+npm test                       # builds into a temp folder and checks it
+npx serve out                  # or any static file server
 
 # Start Sanity Studio (optional)
 cd sanity-studio
@@ -42,7 +44,7 @@ npm run dev                    # http://localhost:3333
 
 **Content ownership:** Sanity owns resume text, experience, projects, and skills. The site and PDF read the exported `resume.json` at build time. Keep content changes in Sanity and code changes in Git.
 
-**Project images:** In Sanity, `image` and optional `icon` accept either a filename in `nextjs/public/images` or an HTTPS `cdn.sanity.io/images/` URL. Keep these fields as strings so the JSON export preserves them. Add `imageAlt` to describe each cover; icons next to project names are decorative. The site requests smaller CDN variants, while the original asset URL stays in Sanity. Unknown local files or unsupported URLs fall back to a text-only card.
+**Project images:** In Sanity, `image` and optional `icon` accept either a filename in `site/public/images` or an HTTPS `cdn.sanity.io/images/` URL. Keep these fields as strings so the JSON export preserves them. Add `imageAlt` to describe each cover; icons next to project names are decorative. The site requests smaller CDN variants, while the original asset URL stays in Sanity. Unknown local files or unsupported URLs fall back to a text-only card.
 
 **Keep CMS content in sync:** A later Sanity export replaces `resume.json`. After reviewing and approving direct JSON changes, sync that content back to Sanity before the next CMS publish. Do not run either sync against unreviewed changes.
 
@@ -51,12 +53,12 @@ npm run dev                    # http://localhost:3333
 ```
 devportfolio/
 ├── resume.json                    # Build input exported from Sanity
-├── nextjs/                        # Next.js portfolio site
-│   ├── src/
-│   │   ├── app/                   # Pages & API routes
-│   │   ├── components/            # React components
-│   │   └── styles/                # SCSS styles
-│   └── public/Resume.pdf          # Auto-generated PDF
+├── site/                          # The portfolio site (plain HTML, no framework)
+│   ├── build.mjs                  # Writes out/ from resume.json
+│   ├── content/extras.json        # Screenshots and per-edition flourishes
+│   ├── src/edition.js             # Picks one of three looks per visit
+│   ├── src/themes/                # margins.css, glossary.css, patch-notes.css
+│   └── public/                    # Images copied as-is
 ├── sanity-studio/                 # Content Management System
 │   ├── schemas/resume.ts          # Resume data structure
 │   └── sanity.config.ts           # Studio configuration
@@ -69,11 +71,12 @@ devportfolio/
 
 ## 🎨 Features
 
-### Portfolio Website (Next.js)
-- **Next.js 15.5** with static generation
+### Portfolio Website
+- **Plain HTML and CSS**, written by one dependency-free Node script
+- **Three editions** (Margins, Glossary, Patch Notes): one shared page structure and three stylesheets. A new visit or a reload picks one at random, never the one you just saw; clicking around keeps it. `#margins`, `#glossary` or `#patch-notes` in the address forces one, the footer buttons switch, and the Konami code flips to the next.
+- **A page per project** at `/projects/<name>/`
 - **Automated PDF generation** on every build
-- **Mobile-responsive** design
-- **Data-driven** from `resume.json`
+- **Data-driven** from `resume.json`; `site/content/extras.json` adds what Sanity has no field for (screenshots, tool lists, flourishes)
 - **Deployed on Netlify** with auto-deployments
 
 ### Content Management (Sanity)
@@ -117,7 +120,7 @@ node generate-resume.js --output /path/to/output.pdf
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Next.js 15, React, TypeScript, SCSS
+- **Frontend:** HTML, CSS, a little JavaScript, built by `site/build.mjs`
 - **CMS:** Sanity Studio with custom schema
 - **PDF:** PDFKit with custom layout
 - **Deployment:** Netlify (static export)
@@ -132,15 +135,7 @@ For detailed information about the Sanity CMS integration, see:
 
 Required for full functionality:
 
-**`nextjs/.env.local`:**
-```env
-NEXT_PUBLIC_SANITY_PROJECT_ID=qet8gm0s
-NEXT_PUBLIC_SANITY_DATASET=production
-SANITY_WEBHOOK_SECRET=<your-secret>
-GITHUB_TOKEN=<your-token>
-GITHUB_REPO=Ecleptic/devportfolio
-GITHUB_BRANCH=master
-```
+The site build needs no environment variables.
 
 **`sanity-studio/.env.local`:**
 ```env
@@ -162,7 +157,9 @@ Add Sanity Studio to your phone:
 ## 🚢 Deployment
 
 **Automatic:** Push to GitHub → Netlify builds and deploys  
-**Manual:** `cd nextjs && npm run build` → Upload `out/` directory
+**Manual:** `cd site && npm run build` → Upload `site/out/`
+
+Netlify's base directory is `site` and its publish directory is `out` (see `site/netlify.toml`).
 
 ## 📄 License
 
