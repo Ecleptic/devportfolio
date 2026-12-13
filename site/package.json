@@ -1,0 +1,16 @@
+{
+  "name": "camerongreens-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "camerongreens.com as plain HTML and CSS, built from resume.json. Three editions, one picked at random per visit.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node ../pdf/generate-resume.js --output out/Resume.pdf",
+    "build:site": "node build.mjs",
+    "preview": "node build.mjs --explicit-index",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

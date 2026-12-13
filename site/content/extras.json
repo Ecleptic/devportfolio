@@ -1,0 +1,150 @@
+{
+  "_about": "Presentation extras the site adds on top of resume.json. Facts (jobs, project names, descriptions, highlights, links, icons) come from Sanity through resume.json. This file holds only the things Sanity has no field for: screenshots, the per-edition flourishes, and the tool list on each project page. Projects are matched by name. A project with no entry here still gets a page, built from resume.json alone.",
+  "home": {
+    "marginNote": "Front-end engineer,<br>working in tech<br>since {since}.",
+    "glossaryTagline": "Front-end engineer.<br>In the trade since {since}.",
+    "knownIssues": [
+      "Easter egg still unfound by most visitors. Hint: ↑↑↓↓←→←→BA."
+    ]
+  },
+  "projects": {
+    "Codex Reader": {
+      "slug": "codex-reader",
+      "pron": "/ˈkoʊ.dɛks ˈriː.dər/",
+      "edition": "New edition",
+      "tags": [
+        "NEW",
+        "IOS",
+        "APP STORE · EARLY ACCESS"
+      ],
+      "platform": "iOS<br>on the App Store",
+      "pageMeta": "iOS<br>Solo project<br>Ongoing",
+      "doodle": "book",
+      "cardShot": "codex-read.jpg",
+      "cardShotAlt": "Codex Reader highlighting the sentence being read aloud",
+      "handnote": "the yellow line<br>follows the<br>narrator →",
+      "shots": [
+        [
+          "codex-read.jpg",
+          "Reading, with the sentence being narrated highlighted",
+          "The sentence being read aloud, highlighted in time."
+        ],
+        [
+          "codex-home.jpg",
+          "Home shelves with books from several servers",
+          "One shelf, gathered from several servers."
+        ],
+        [
+          "codex-listen.jpg",
+          "The listening player",
+          "Or simply listen, with the place kept."
+        ]
+      ],
+      "credit": "Codex Reader started as a fork of the open-source Storyteller app, and I've spent over a year reworking it since. I built it solo in React Native and Swift.",
+      "creditNote": "standing on<br>good shoulders",
+      "stack": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Swift",
+        "Readium",
+        "SQLite",
+        "Sentry"
+      ],
+      "why": "",
+      "seeAlso": "another app for a tall screen",
+      "etym": "Forked from the open-source Storyteller app and reworked for over a year."
+    },
+    "Vertical Solitaire": {
+      "slug": "vertical-solitaire",
+      "pron": "/ˈvɜr.tɪ.kəl ˈsɒl.ɪ.tɛər/",
+      "tags": [
+        "STABLE",
+        "WEB",
+        "IOS"
+      ],
+      "platform": "Web and iOS",
+      "pageMeta": "Web and iOS<br>Solo project",
+      "doodle": "cards",
+      "cardShot": "solitaire-twilight.jpg",
+      "cardShotAlt": "Vertical Solitaire mid-game in the Twilight theme",
+      "handnote": "six themes.<br>this one is<br>Twilight →",
+      "shots": [
+        [
+          "solitaire-twilight.jpg",
+          "Vertical Solitaire mid-game in the Twilight theme",
+          "Twilight, mid-game."
+        ],
+        [
+          "solitaire-classic.jpg",
+          "Vertical Solitaire mid-game in the Classic theme, left handed",
+          "Classic, played left handed."
+        ],
+        [
+          "solitaire-midnight.jpg",
+          "Vertical Solitaire in the Midnight theme",
+          "Midnight, drawing one card."
+        ]
+      ],
+      "stack": [
+        "TypeScript",
+        "HTML5 Canvas",
+        "SCSS",
+        "Parcel",
+        "Apache Cordova",
+        "Vitest",
+        "Playwright"
+      ],
+      "why": "",
+      "seeAlso": "a small, single-purpose tool"
+    },
+    "Interval Timer": {
+      "slug": "interval-timer",
+      "pron": "/ˈɪn.tər.vəl ˈtaɪ.mər/",
+      "tags": [
+        "STABLE",
+        "WEB",
+        "OPEN SOURCE"
+      ],
+      "platform": "Web<br>open source",
+      "pageMeta": "Web<br>Open source",
+      "doodle": "clock",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Apache Cordova"
+      ],
+      "why": "",
+      "seeAlso": "something that runs all the time"
+    },
+    "Homelab": {
+      "slug": "homelab",
+      "pron": "/ˈhoʊm.læb/",
+      "tags": [
+        "ALWAYS ON",
+        "SELF-HOSTED"
+      ],
+      "platform": "Always on,<br>mostly",
+      "pageMeta": "Always on,<br>mostly",
+      "usage": "Always on, mostly.",
+      "terminal": [
+        "home assistant",
+        "pi-hole",
+        "immich",
+        "nextcloud",
+        "tailscale"
+      ],
+      "stack": [
+        "Docker",
+        "Unraid",
+        "Portainer",
+        "Tailscale",
+        "Home Assistant",
+        "Pi-hole"
+      ],
+      "why": "",
+      "seeAlso": "the app this lab feeds"
+    }
+  }
+}

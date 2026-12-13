@@ -1,0 +1,17 @@
+# camerongreens.com: plain HTML built from ../resume.json. No framework.
+# Netlify's base directory for this site must be "site" (it was "nextjs").
+[build]
+  command = "cd ../pdf && npm install && cd ../site && npm run build"
+  publish = "out"
+  # Build only when the site can have changed. This runs from site/ (the base
+  # directory), so ".." paths reach the rest of the repo. Exit 0 cancels the
+  # build before dependencies install, so it uses no build minutes.
+  # resume.json is in the list, so a Sanity publish still deploys.
+  # Production only (CG 2026-11-16): deploy previews and branch deploys
+  # never build.
+  ignore = '[ "$CONTEXT" != "production" ] || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../pdf ../resume.json ../netlify'
+
+[[headers]]
+  for = "/themes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
