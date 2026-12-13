@@ -25,7 +25,7 @@ const html = readFileSync(join(out, 'index.html'), 'utf8');
 const visible = (h) => h !== 'all' && h !== 'site';
 
 test('writes the home page, every shown project page, and the shared files', () => {
-  for (const file of ['index.html', '404.html', 'edition.js', 'base.css', 'themes/margins.css', 'themes/glossary.css', 'themes/patch-notes.css']) {
+  for (const file of ['index.html', '404.html', 'edition.js', 'fonts/LICENSES.txt', 'fonts/young-serif-normal-400.woff2']) {
     assert.ok(existsSync(join(out, file)), file);
   }
   const shown = resume.projects.projects.filter((p) => visible(p.hidden));
@@ -90,4 +90,25 @@ test('a project with no extras still gets a card and a page', () => {
   const dir = build(data);
   assert.ok(readFileSync(join(dir, 'index.html'), 'utf8').includes('>Brand New Thing</h3>'));
   assert.ok(existsSync(join(dir, 'projects', 'brand-new-thing', 'index.html')));
+});
+
+test('draws the first frame with no stylesheet or font host to wait on', () => {
+  for (const file of ['index.html', 'projects/codex-reader/index.html', '404.html']) {
+    const page = readFileSync(join(out, file), 'utf8');
+    const head = page.slice(0, page.indexOf('</head>'));
+    assert.doesNotMatch(head, /<link[^>]+rel="stylesheet"/, `${file}: no external stylesheet`);
+    assert.doesNotMatch(page, /fonts\.(googleapis|gstatic)\.com/, `${file}: no Google Fonts`);
+    for (const ed of ['margins', 'glossary', 'patch-notes']) assert.ok(head.includes(`<style id="ed-${ed}"`), `${file}: ${ed} styles inline`);
+    assert.ok(head.includes('<style id="ed-margins">'), `${file}: Margins shows without JavaScript`);
+    const pick = head.indexOf("r.setAttribute('data-edition', pick)");
+    assert.ok(pick > -1 && pick > head.indexOf('<style id="ed-patch-notes"'), `${file}: picker runs after the styles, before the body`);
+    assert.doesNotMatch(head, /<script src=(?![^>]*defer)/, `${file}: no blocking external script`);
+  }
+});
+
+test('every font file the pages name is shipped', () => {
+  const page = readFileSync(join(out, 'index.html'), 'utf8');
+  const files = [...page.matchAll(/url\(fonts\/([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(files.length >= 13);
+  for (const f of files) assert.ok(existsSync(join(out, 'fonts', f)), f);
 });

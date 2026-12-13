@@ -56,8 +56,10 @@ devportfolio/
 ├── site/                          # The portfolio site (plain HTML, no framework)
 │   ├── build.mjs                  # Writes out/ from resume.json
 │   ├── content/extras.json        # Screenshots and per-edition flourishes
-│   ├── src/edition.js             # Picks one of three looks per visit
-│   ├── src/themes/                # margins.css, glossary.css, patch-notes.css
+│   ├── src/pick.js                # Inline in each page: picks one of three looks before first paint
+│   ├── src/edition.js             # Footer edition switcher and the Konami easter egg
+│   ├── src/themes/                # margins.css, glossary.css, patch-notes.css (inlined at build)
+│   ├── public/fonts/              # Self-hosted fonts (OFL), listed in content/fonts.json
 │   └── public/                    # Images copied as-is
 ├── sanity-studio/                 # Content Management System
 │   ├── schemas/resume.ts          # Resume data structure

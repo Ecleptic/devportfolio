@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds camerongreens.com as plain HTML from resume.json (exported from Sanity).
 // No framework and no dependencies: one shared page structure, three stylesheets
-// (Margins, Glossary, Patch Notes), and edition.js picks one at random per visit.
+// (Margins, Glossary, Patch Notes), all inline in each page; src/pick.js picks one per visit.
 //
 //   node build.mjs                      writes out/
 //   node build.mjs --out dir            writes somewhere else
@@ -141,6 +141,45 @@ const SVG = {
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
+
+// Everything a page needs to draw is inline in its head: base styles, the
+// three editions' styles (Margins on by default, so it shows without
+// JavaScript) and the script that picks one. No stylesheet is downloaded
+// before the first paint, so there is no unstyled flash on a cold load.
+// Fonts are served from /fonts, not Google, and listed in content/fonts.json.
+const FONT_FACES = JSON.parse(readFileSync(join(here, 'content', 'fonts.json'), 'utf8'));
+const EDITIONS = ['margins', 'glossary', 'patch-notes'];
+const BASE_CSS = readFileSync(join(here, 'src', 'base.css'), 'utf8').trim();
+const THEME_CSS = Object.fromEntries(EDITIONS.map((ed) => [ed, readFileSync(join(here, 'src', 'themes', `${ed}.css`), 'utf8').trim()]));
+const FONT_LOADS = Object.fromEntries(EDITIONS.map((ed) => [ed, FONT_FACES[ed].map((f) => `${f.style} ${f.weight.split(' ')[0]} 1em "${f.family}"`)]));
+const PICK_JS = readFileSync(join(here, 'src', 'pick.js'), 'utf8').replace('__FONTS__', JSON.stringify(FONT_LOADS)).trim();
+for (const css of [BASE_CSS, ...Object.values(THEME_CSS)]) {
+  if (/<\/style/i.test(css)) throw new Error('a stylesheet contains </style>');
+}
+
+function fontFaces(base) {
+  const seen = new Set();
+  const rules = [];
+  for (const ed of EDITIONS) {
+    for (const f of FONT_FACES[ed]) {
+      const key = `${f.family}|${f.style}|${f.weight}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rules.push(`@font-face{font-family:'${f.family}';font-style:${f.style};font-weight:${f.weight};font-display:swap;src:url(${base}fonts/${f.file}) format('woff2');unicode-range:${f.range}}`);
+    }
+  }
+  return rules.join('\n');
+}
+
+function styles(base) {
+  const themes = EDITIONS.map((ed) => `<style id="ed-${ed}"${ed === 'margins' ? '' : ' media="not all"'}>\n${THEME_CSS[ed]}\n</style>`).join('\n');
+  return `<style>\n${fontFaces(base)}\n${BASE_CSS}\n</style>
+${themes}
+<script>${PICK_JS}</script>
+<script>window.__cgFonts=${JSON.stringify(FONT_LOADS)}</script>
+<script src="${base}edition.js" defer></script>`;
+}
+
 function head({ base, title, description, path }) {
   const meta = resume.metadata || {};
   const site = (meta.siteUrl || 'https://camerongreens.com').replace(/\/$/, '');
@@ -161,11 +200,7 @@ ${meta.keywords?.length ? `<meta name="keywords" content="${esc(meta.keywords.jo
 <meta property="og:site_name" content="${esc(meta.siteName || basics.name)}">
 <meta property="og:locale" content="${esc(meta.locale || 'en_US')}">
 <style>html.cg-wait body{visibility:hidden}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${base}base.css">
-<script src="${base}edition.js"></script>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap"><link rel="stylesheet" href="${base}themes/margins.css"></noscript>
+${styles(base)}
 </head>`;
 }
 
@@ -470,9 +505,7 @@ function notFoundPage() {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(here, 'public'), OUT, { recursive: true });
-cpSync(join(here, 'src', 'themes'), join(OUT, 'themes'), { recursive: true });
 cpSync(join(here, 'src', 'edition.js'), join(OUT, 'edition.js'));
-cpSync(join(here, 'src', 'base.css'), join(OUT, 'base.css'));
 
 writeFileSync(join(OUT, 'index.html'), homePage());
 projects.forEach((p, i) => {
