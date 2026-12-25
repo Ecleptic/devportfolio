@@ -215,7 +215,7 @@ function header(base) {
     <a href="${h('#work')}"><span class="mg">Work</span><span class="p">Career log</span></a>
     ${projects.length ? `<a href="${h('#made')}"><span class="m">Projects</span><span class="g">Glossary</span><span class="p">Builds</span></a>` : ''}
     <a href="${base}Resume.pdf" class="navres">Resume (PDF)</a>
-    <a href="${h('#hi')}"><span class="m">Say hi</span><span class="g">Correspond</span><span class="p">Contact</span></a>
+    <a href="${h('#hi')}"><span class="m">Contact me</span><span class="g">Correspond</span><span class="p">Contact</span></a>
   </nav>
 </header>`;
 }
@@ -404,7 +404,7 @@ ${schools.length || volunteer.length || skills.length ? `<section id="also" clas
 
 <section id="hi" class="hi">
   <span id="contact"></span>
-  <h2 class="sh"><span class="g n">${ROMAN[chapters.length - 1]}.</span><span class="m">Say hi</span><span class="g">Correspondence</span><span class="p">Contact</span></h2>
+  <h2 class="sh"><span class="g n">${ROMAN[chapters.length - 1]}.</span><span class="m">Contact me</span><span class="g">Correspondence</span><span class="p">Contact</span></h2>
   <div>
     <p class="g letterline">Letters about roles, projects or a good book are all welcome.</p>
     <a class="email" href="mailto:${esc(basics.email)}">${esc(basics.email)}</a>

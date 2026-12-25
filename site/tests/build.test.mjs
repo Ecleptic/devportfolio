@@ -145,6 +145,7 @@ test('the footer has the edition buttons but no edition label', () => {
     assert.doesNotMatch(page, /Hand-built, no frameworks/, file);
     assert.doesNotMatch(page, /self-portrait/, file);
     assert.match(page, /images\/pachi\.svg/, file);
+    assert.doesNotMatch(page, /Say hi/, file);
     assert.match(page, /data-ed="patch-notes">Patch Notes<\/button>/, file);
   }
 });
