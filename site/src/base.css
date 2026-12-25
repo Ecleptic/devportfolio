@@ -10,4 +10,9 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .editions button{font:inherit;min-height:44px;padding:0 16px;cursor:pointer}
 .more-about{max-width:660px}
 .also .stack{padding-top:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* HIRE ME snow, from the Konami code (src/edition.js) */
+.hire{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.hire i{position:absolute;top:-10%;font:700 18px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-style:normal;letter-spacing:.04em;color:#fff;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000;user-select:none;animation:cg-fall 10s linear infinite,cg-sway 3s ease-in-out infinite}
+@keyframes cg-fall{to{top:105%}}
+@keyframes cg-sway{50%{transform:translateX(80px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hire i{top:var(--y)}}

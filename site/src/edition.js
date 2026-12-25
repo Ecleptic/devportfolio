@@ -1,6 +1,7 @@
-/* The edition switcher in the footer, and the easter egg. The edition itself is
-   picked by the inline script in each page's head (src/pick.js) before the page
-   first draws; this file only handles switching afterwards. */
+/* The edition switcher in the footer, and the easter egg (the Konami code lets
+   HIRE ME fall like snow, as on the old site). The edition itself is picked by
+   the inline script in each page's head (src/pick.js) before the page first
+   draws; this file only handles switching afterwards. */
 (function () {
   var EDS = ['margins', 'glossary', 'patch-notes'];
   var NAMES = { 'margins': 'Margins', 'glossary': 'Glossary', 'patch-notes': 'Patch Notes' };
@@ -45,17 +46,42 @@
     buttons[i].addEventListener('click', function () { show(this.getAttribute('data-ed')); });
   }
 
-  // The Konami code flips to the next edition.
+  // The Konami code lets HIRE ME fall like snow. Enter it again, or press
+  // Escape, to stop it.
+  var WORDS = ['HIRE', 'ME', 'HIRE', 'CAMERON', 'HIRE', 'GREEN', 'HIRE', 'CAMERON', 'HIRE', 'HIRE', 'ME', 'HIRE', 'ME', 'HIRE', 'ME', 'HIRE', 'ME', 'HIRE', 'ME', 'HIRE'];
+  var snow = null;
+  function letItSnow(on) {
+    if (!on) {
+      if (snow) snow.remove();
+      snow = null;
+      return;
+    }
+    if (snow) return;
+    snow = document.createElement('div');
+    snow.className = 'hire';
+    snow.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < WORDS.length; i++) {
+      var w = document.createElement('i');
+      w.textContent = WORDS[i];
+      w.style.left = ((i * 47) % 96 + 1) + '%';
+      w.style.setProperty('--y', (8 + (i * 37) % 84) + '%');
+      w.style.animationDelay = ((i * 2.3) % 12).toFixed(1) + 's, ' + ((i * 0.7) % 3).toFixed(1) + 's';
+      snow.appendChild(w);
+    }
+    document.body.appendChild(snow);
+  }
+
   var code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   var at = 0;
   addEventListener('keydown', function (e) {
+    if (!e.key) return;
+    if (e.key === 'Escape') letItSnow(false);
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     at = k === code[at] ? at + 1 : (k === code[0] ? 1 : 0);
     if (at === code.length) {
       at = 0;
-      var now = root.getAttribute('data-edition') || 'margins';
-      show(EDS[(EDS.indexOf(now) + 1) % EDS.length]);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      letItSnow(!snow);
     }
   });
+  if (window.console && console.info) console.info('Psst... try the Konami code.');
 })();
