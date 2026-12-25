@@ -28,7 +28,8 @@ test('writes the home page, every shown project page, and the shared files', () 
   for (const file of ['index.html', '404.html', 'edition.js', 'fonts/LICENSES.txt', 'fonts/young-serif-normal-400.woff2']) {
     assert.ok(existsSync(join(out, file)), file);
   }
-  const shown = resume.projects.projects.filter((p) => visible(p.hidden));
+  const extras = JSON.parse(readFileSync(join(site, 'content', 'extras.json'), 'utf8'));
+  const shown = resume.projects.projects.filter((p) => visible(p.hidden) && !extras.projects[p.name]?.hideOnSite);
   for (const p of shown) {
     assert.ok(html.includes(`>${p.name}</h3>`), `${p.name} card`);
   }
@@ -111,4 +112,28 @@ test('every font file the pages name is shipped', () => {
   const files = [...page.matchAll(/url\(fonts\/([^)]+)\)/g)].map((m) => m[1]);
   assert.ok(files.length >= 13);
   for (const f of files) assert.ok(existsSync(join(out, 'fonts', f)), f);
+});
+
+test('leaves out a project that extras hide, with no page or link to it', () => {
+  const extras = JSON.parse(readFileSync(join(site, 'content', 'extras.json'), 'utf8'));
+  const hidden = Object.entries(extras.projects).filter(([, x]) => x.hideOnSite);
+  assert.ok(hidden.some(([name]) => name === 'Interval Timer'));
+  const pages = ['index.html', ...resume.projects.projects.filter((p) => visible(p.hidden) && !extras.projects[p.name]?.hideOnSite).map((p) => `projects/${extras.projects[p.name]?.slug}/index.html`).filter((f) => !f.includes('undefined'))];
+  for (const [name, x] of hidden) {
+    assert.ok(!existsSync(join(out, 'projects', x.slug)), `${name}: no page`);
+    for (const f of pages) {
+      const page = readFileSync(join(out, f), 'utf8');
+      assert.ok(!page.includes(`projects/${x.slug}/`), `${f}: no link to ${name}`);
+      assert.ok(!page.includes(`>${name}<`) && !page.includes(`${name} →`), `${f}: no ${name}`);
+    }
+  }
+});
+
+test('the Konami code brings back the HIRE ME snow, and no joke line shows', () => {
+  const js = readFileSync(join(out, 'edition.js'), 'utf8');
+  assert.match(js, /'HIRE', 'ME'/);
+  assert.match(html, /\.hire i\{/);
+  assert.doesNotMatch(html, /Known issues/);
+  assert.doesNotMatch(html, /unfound by most visitors/);
+  assert.doesNotMatch(html, /can change it by entering/);
 });

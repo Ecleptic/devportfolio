@@ -1,11 +1,9 @@
 {
-  "_about": "Presentation extras the site adds on top of resume.json. Facts (jobs, project names, descriptions, highlights, links, icons) come from Sanity through resume.json. This file holds only the things Sanity has no field for: screenshots, the per-edition flourishes, and the tool list on each project page. Projects are matched by name. A project with no entry here still gets a page, built from resume.json alone.",
+  "_about": "Presentation extras the site adds on top of resume.json. Facts (jobs, project names, descriptions, highlights, links, icons) come from Sanity through resume.json. This file holds only the things Sanity has no field for: screenshots, the per-edition flourishes, and the tool list on each project page. Projects are matched by name. A project with no entry here still gets a page, built from resume.json alone. \"hideOnSite\": true keeps a project in Sanity and the PDF but leaves it off the site. \"seeAlso\" is how a See also link on the previous project describes this one.",
   "home": {
     "marginNote": "Front-end engineer,<br>working in tech<br>since {since}.",
     "glossaryTagline": "Front-end engineer.<br>In the trade since {since}.",
-    "knownIssues": [
-      "Easter egg still unfound by most visitors. Hint: ↑↑↓↓←→←→BA."
-    ]
+    "knownIssues": []
   },
   "projects": {
     "Codex Reader": {
@@ -52,7 +50,7 @@
         "Sentry"
       ],
       "why": "",
-      "seeAlso": "another app for a tall screen",
+      "seeAlso": "the app this lab feeds",
       "etym": "Forked from the open-source Storyteller app and reworked for over a year."
     },
     "Vertical Solitaire": {
@@ -96,7 +94,7 @@
         "Playwright"
       ],
       "why": "",
-      "seeAlso": "a small, single-purpose tool"
+      "seeAlso": "another app for a tall screen"
     },
     "Interval Timer": {
       "slug": "interval-timer",
@@ -108,6 +106,7 @@
       ],
       "platform": "Web<br>open source",
       "pageMeta": "Web<br>Open source",
+      "hideOnSite": true,
       "doodle": "clock",
       "stack": [
         "HTML",
@@ -116,7 +115,7 @@
         "Apache Cordova"
       ],
       "why": "",
-      "seeAlso": "something that runs all the time"
+      "seeAlso": "a small, single-purpose tool"
     },
     "Homelab": {
       "slug": "homelab",
@@ -144,7 +143,7 @@
         "Pi-hole"
       ],
       "why": "",
-      "seeAlso": "the app this lab feeds"
+      "seeAlso": "something that runs all the time"
     }
   }
 }

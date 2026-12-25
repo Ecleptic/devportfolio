@@ -113,7 +113,7 @@ const years = BUILT.getFullYear() - since;
 const monthYear = BUILT.toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const projects = onSite(resume.projects?.hidden)
-  ? (resume.projects?.projects || []).filter((p) => onSite(p.hidden)).map((p) => {
+  ? (resume.projects?.projects || []).filter((p) => onSite(p.hidden) && !extras.projects[p.name]?.hideOnSite).map((p) => {
       const x = extras.projects[p.name] || {};
       return { ...p, x, slug: x.slug || slugify(p.name) };
     })
@@ -412,7 +412,7 @@ ${schools.length || volunteer.length || skills.length ? `<section id="also" clas
     <p class="links">${profiles.map((p) => `<a href="${esc(p.url)}" rel="me noopener">${esc(p.network)}</a>`).join('')}<a class="m" href="Resume.pdf">Resume (PDF)</a></p>
     <aside id="errata" class="g errata">
       <p class="sc">Errata</p>
-      <p>This book comes in three bindings. Readers with a keyboard can change it by entering ↑ ↑ ↓ ↓ ← → ← → B A.</p>
+      <p>This book comes in three bindings. The buttons at the foot of the page change it.</p>
     </aside>
   </div>
 </section>
@@ -457,7 +457,7 @@ function projectPage(p, i) {
   if (x.credit) secs.push(`<section class="sec"><div>${sl('Credit where due', 'Etymology', 'Credits')}${x.creditNote ? `<p class="m hand">${x.creditNote}</p>` : ''}</div><p class="prose">${esc(x.credit)}</p></section>`);
   if (x.why) secs.push(`<section class="sec">${sl('Why I built it', "Author's note", 'Dev commentary')}<p class="prose">${esc(x.why)}</p></section>`);
   if (x.stack?.length) secs.push(`<section class="sec">${sl('Built with', 'Bound with', 'Under the hood')}<ul class="stack">${x.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>`);
-  if (next !== p) secs.push(`<section class="sec g"><h2 class="sl">See also</h2><p class="prose"><a href="${projectHref(base, next)}">${esc(next.name)}</a>${x.seeAlso ? `, ${esc(x.seeAlso)}` : ''}.</p></section>`);
+  if (next !== p) secs.push(`<section class="sec g"><h2 class="sl">See also</h2><p class="prose"><a href="${projectHref(base, next)}">${esc(next.name)}</a>${next.x.seeAlso ? `, ${esc(next.x.seeAlso)}` : ''}.</p></section>`);
 
   const body = `<main class="case" id="main">
   <div class="crumbs">
