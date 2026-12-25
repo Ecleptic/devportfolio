@@ -4,15 +4,12 @@
    draws; this file only handles switching afterwards. */
 (function () {
   var EDS = ['margins', 'glossary', 'patch-notes'];
-  var NAMES = { 'margins': 'Margins', 'glossary': 'Glossary', 'patch-notes': 'Patch Notes' };
   var FONTS = window.__cgFonts || {};
   var root = document.documentElement;
 
   function put(t, k, v) { try { window[t].setItem(k, v); } catch (e) {} }
 
   function label(ed) {
-    var name = document.getElementById('edname');
-    if (name) name.textContent = 'the ' + NAMES[ed] + ' edition';
     var buttons = document.querySelectorAll('.editions button');
     for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-ed') === ed));
   }

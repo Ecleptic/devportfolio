@@ -104,7 +104,6 @@ h1 .first,h1 .last{display:block}
 .foot>.sc{margin:0 0 6px}
 .fine{margin:0 auto;max-width:620px;font-size:16px;line-height:1.55;color:var(--mute)}
 .editions{justify-content:center;margin-top:24px;font-size:16px;color:var(--mute)}
-.elabel{flex-basis:100%;font-style:italic}
 .editions button{border:1px solid var(--ox);border-radius:0;background:transparent;color:var(--ox);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
 .editions button[aria-pressed=true]{background:var(--ox);color:#f3e6d2}
 

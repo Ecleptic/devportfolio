@@ -215,18 +215,17 @@ function header(base) {
     <a href="${h('#work')}"><span class="mg">Work</span><span class="p">Career log</span></a>
     ${projects.length ? `<a href="${h('#made')}"><span class="m">Projects</span><span class="g">Glossary</span><span class="p">Builds</span></a>` : ''}
     <a href="${base}Resume.pdf" class="navres">Resume (PDF)</a>
-    <a href="${h('#hi')}"><span class="m">Say hi</span><span class="g">Correspond</span><span class="p">Contact</span></a>
+    <a href="${h('#hi')}"><span class="m">Contact me</span><span class="g">Correspond</span><span class="p">Contact</span></a>
   </nav>
 </header>`;
 }
 
 function footer(base) {
   return `<footer class="foot">
-  <div class="m friend"><img src="${base}images/pachi.svg" alt="" width="30" height="34"><span class="hand">a friend,<br>not a self-portrait</span></div>
+  <div class="m friend"><img src="${base}images/pachi.svg" alt="" width="30" height="34"></div>
   <p class="g sc">Colophon</p>
-  <p class="fine"><span class="g">Set in Cormorant Garamond and EB Garamond. </span><span class="p">Printed in two inks. </span>© ${BUILT.getFullYear()} · Hand-built, no frameworks. The resume PDF rebuilds whenever I publish.</p>
+  <p class="fine"><span class="g">Set in Cormorant Garamond and EB Garamond. </span><span class="p">Printed in two inks. </span>© ${BUILT.getFullYear()}</p>
   <div class="editions" role="group" aria-label="Editions">
-    <span class="elabel">This site comes in three editions, picked at random each visit. You're reading <b id="edname">this one</b>.</span>
     <button type="button" data-ed="margins">Margins</button>
     <button type="button" data-ed="glossary">Glossary</button>
     <button type="button" data-ed="patch-notes">Patch Notes</button>
@@ -405,7 +404,7 @@ ${schools.length || volunteer.length || skills.length ? `<section id="also" clas
 
 <section id="hi" class="hi">
   <span id="contact"></span>
-  <h2 class="sh"><span class="g n">${ROMAN[chapters.length - 1]}.</span><span class="m">Say hi</span><span class="g">Correspondence</span><span class="p">Contact</span></h2>
+  <h2 class="sh"><span class="g n">${ROMAN[chapters.length - 1]}.</span><span class="m">Contact me</span><span class="g">Correspondence</span><span class="p">Contact</span></h2>
   <div>
     <p class="g letterline">Letters about roles, projects or a good book are all welcome.</p>
     <a class="email" href="mailto:${esc(basics.email)}">${esc(basics.email)}</a>
