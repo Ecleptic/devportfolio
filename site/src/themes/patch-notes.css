@@ -81,7 +81,6 @@ h1 .last{background:linear-gradient(transparent 70%,var(--sage) 70%,var(--sage) 
 .foot{border-top:3px solid var(--slate);box-shadow:inset 0 4px 0 var(--bg),inset 0 5px 0 var(--slate);padding-top:18px;font-size:14px;color:var(--slate)}
 .fine{margin:0 0 18px}
 .editions{font-size:14px}
-.elabel{flex-basis:100%;font-weight:700}
 .editions button{border:1.5px solid var(--slate);border-radius:999px;background:transparent;color:var(--slate);font-weight:700}
 .editions button[aria-pressed=true]{background:var(--slate);color:#fff}
 

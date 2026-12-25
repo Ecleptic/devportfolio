@@ -222,11 +222,10 @@ function header(base) {
 
 function footer(base) {
   return `<footer class="foot">
-  <div class="m friend"><img src="${base}images/pachi.svg" alt="" width="30" height="34"><span class="hand">a friend,<br>not a self-portrait</span></div>
+  <div class="m friend"><img src="${base}images/pachi.svg" alt="" width="30" height="34"></div>
   <p class="g sc">Colophon</p>
-  <p class="fine"><span class="g">Set in Cormorant Garamond and EB Garamond. </span><span class="p">Printed in two inks. </span>© ${BUILT.getFullYear()} · Hand-built, no frameworks. The resume PDF rebuilds whenever I publish.</p>
+  <p class="fine"><span class="g">Set in Cormorant Garamond and EB Garamond. </span><span class="p">Printed in two inks. </span>© ${BUILT.getFullYear()}</p>
   <div class="editions" role="group" aria-label="Editions">
-    <span class="elabel">This site comes in three editions, picked at random each visit. You're reading <b id="edname">this one</b>.</span>
     <button type="button" data-ed="margins">Margins</button>
     <button type="button" data-ed="glossary">Glossary</button>
     <button type="button" data-ed="patch-notes">Patch Notes</button>

@@ -137,3 +137,14 @@ test('the Konami code brings back the HIRE ME snow, and no joke line shows', () 
   assert.doesNotMatch(html, /unfound by most visitors/);
   assert.doesNotMatch(html, /can change it by entering/);
 });
+
+test('the footer has the edition buttons but no edition label', () => {
+  for (const file of ['index.html', 'projects/codex-reader/index.html', '404.html']) {
+    const page = readFileSync(join(out, file), 'utf8');
+    assert.doesNotMatch(page, /comes in three editions/, file);
+    assert.doesNotMatch(page, /Hand-built, no frameworks/, file);
+    assert.doesNotMatch(page, /self-portrait/, file);
+    assert.match(page, /images\/pachi\.svg/, file);
+    assert.match(page, /data-ed="patch-notes">Patch Notes<\/button>/, file);
+  }
+});

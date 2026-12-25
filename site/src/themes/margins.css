@@ -85,10 +85,8 @@ h1{margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:92px;line-
 .foot{border-top:1px solid var(--line);padding-top:22px;align-items:start;row-gap:28px}
 .friend{display:flex;align-items:flex-end;gap:8px}
 .friend img{transform:rotate(-10deg)}
-.friend .hand{font-size:18px}
 .fine{margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:var(--mute)}
 .editions{grid-column:2;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
-.elabel{flex-basis:100%}
 .editions button{border:1.5px solid var(--blue);border-radius:999px;background:transparent;color:var(--blue)}
 .editions button[aria-pressed=true]{background:var(--blue);color:#fff}
 
